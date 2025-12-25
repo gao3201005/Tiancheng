@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>造梦师 - DL.天秤</title>
+    <style>
+        /* 全局样式重置 + 基础风格 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", Arial, sans-serif;
+            color: #000000; /* 基础文字黑色 */
+        }
+        body {
+            background-color: #ffffff; /* 白色背景 */
+            padding: 0;
+            line-height: 1.8;
+        }
+        /* 通用板块样式 */
+        .section {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+        /* 1. 头部Banner板块 */
+        .banner-section {
+            background-color: #f9f7fa; /* 浅莫兰迪粉底 */
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+        /* 分享按钮样式 */
+        .share-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .copy-btn, .share-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .copy-btn {
+            background-color: #9f86c0; /* 莫兰迪紫 */
+            color: #fff !important;
+        }
+        .copy-btn:hover {
+            background-color: #8a70aa;
+        }
+        .share-btn {
+            background-color: #6d8b74; /* 莫兰迪绿蓝 */
+            color: #fff !important;
+        }
+        .share-btn:hover {
+            background-color: #5a7861;
+        }
+        .share-icons {
+            display: flex;
+            gap: 8px;
+        }
+        .share-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff !important;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .wechat { background-color: #07c160; }
+        .weibo { background-color: #e6162d; }
+        .qq { background-color: #12b7f5; }
+        /* 复制成功提示 */
+        .copy-tips {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0,0,0,0.8);
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            display: none;
+            z-index: 9999;
+        }
+
+        .banner-title {
+            font-size: 52px;
+            font-weight: 900;
+            color: #9f86c0; /* 莫兰迪紫 */
+            margin-bottom: 10px;
+        }
+        .banner-subtitle {
+            font-size: 48px;
+            font-weight: 900;
+            color: #be95c4; /* 莫兰迪莓红 */
+            margin-bottom: 15px;
+        }
+        .banner-tag {
+            font-size: 24px;
+            color: #7f557d; /* 莫兰迪蓝紫 */
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        /* 2. 个人荣誉板块 */
+        .honor-section {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        .honor-card {
+            background-color: #f5f5f5;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 200px;
+        }
+        .honor-card h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: #e0b589; /* 莫兰迪暖黄 */
+            margin-bottom: 10px;
+        }
+        .honor-card p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        /* 3. 碎碎念板块 */
+        .chat-section {
+            background-color: #f8f9fa;
+        }
+        .chat-section h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #d8a7b1; /* 莫兰迪裸粉 */
+        }
+        .chat-content {
+            font-size: 20px;
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        /* 修复碎碎念里的链接样式 */
+        .chat-content .link-item {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        /* 4. 官方链接板块 */
+        .link-section {
+            max-width: 800px;
+        }
+        .link-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .link-item {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .link-item a {
+            font-size: 18px;
+            color: #6d8b74; /* 莫兰迪绿蓝 */
+            text-decoration: none;
+            display: block;
+        }
+        .link-item:hover {
+            background-color: #f0eff4;
+            transform: translateY(-3px);
+        }
+        .link-item a:hover {
+            color: #9f86c0; /* 莫兰迪紫 */
+            text-decoration: underline;
+        }
+
+        /* 5. 信息统计板块 */
+        .stats-section {
+            background-color: #f9f7fa;
+        }
+        .stats-table {
+            max-width: 400px;
+            margin: 0 auto;
+            border: 3px solid #9f86c0; /* 莫兰迪紫边框 */
+            border-collapse: collapse;
+        }
+        .stats-table td {
+            padding: 20px 40px;
+            font-size: 22px;
+            color: #000;
+            border: 2px solid #e0b589; /* 莫兰迪黄边框 */
+            text-align: center;
+        }
+        .stats-list {
+            max-width: 400px;
+            margin: 20px auto 0;
+            font-size: 18px;
+        }
+        .stats-list ol {
+            padding-left: 25px;
+        }
+        .stats-list li {
+            margin: 10px 0;
+            color: #000;
+            list-style-color: #9f86c0;
+            line-height: 1.8;
+        }
+
+        /* 6. 互动表单板块 */
+        .form-section {
+            max-width: 500px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin: 0 auto 40px;
+        }
+        .form-section h1 {
+            font-size: 28px;
+            color: #d8a7b1; /* 莫兰迪裸粉 */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #6d8b74; /* 莫兰迪绿蓝边框 */
+            border-radius: 5px;
+            color: #000;
+            background-color: #f9f9f9;
+            font-size: 16px;
+        }
+        .gender-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .gender-group input {
+            width: auto;
+            margin-right: 5px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #9f86c0; /* 莫兰迪紫按钮 */
+            color: #fff !important;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #8a70aa;
+        }
+    </style>
+</head>
+<body>
+    <!-- 复制成功提示 -->
+    <div class="copy-tips" id="copyTips">链接复制成功！</div>
+
+    <!-- 1. 头部Banner板块 -->
+    <div class="section banner-section">
+        <!-- 分享功能区 -->
+        <div class="share-box">
+            <button class="copy-btn" id="copyLinkBtn">
+                📋 复制页面链接
+            </button>
+            <div class="share-icons">
+                <a href="javascript:shareToWechat()" class="share-icon wechat" title="分享到微信">📱</a>
+                <a href="javascript:shareToWeibo()" class="share-icon weibo" title="分享到微博">🔴</a>
+                <a href="javascript:shareToQQ()" class="share-icon qq" title="分享到QQ">🐧</a>
+            </div>
+        </div>
+
+        <h1 class="banner-title">把爱留在造梦师</h1>
+        <h2 class="banner-subtitle">顶流社 · DL.天秤</h2>
+        <p class="banner-tag">185 极品青叔音 | 粉丝凝聚力超牛</p>
+        <p class="banner-tag"> 靓仔！超宠粉！</p>
+    </div>
+
+    <!-- 2. 个人荣誉板块 -->
+    <div class="section honor-section">
+        <div class="honor-card">
+            <h1>年度第7</h1>
+            <p>抖音年度嘉年华地区赛</p>
+        </div>
+        <div class="honor-card">
+            <h1>S1第7</h1>
+            <p>造梦师巅峰赛排名</p>
+        </div>
+        <div class="honor-card">
+            <h1>四川虚拟一哥</h1>
+            <p>区域年度荣誉</p>
+        </div>
+    </div>
+
+    <!-- 3. 碎碎念板块 -->
+    <div class="section chat-section">
+        <div class="section-title">
+            <h1>秤宝可爱碎碎念：</h1>
+        </div>
+        <div class="chat-content">
+            我出生的时候就是7斤<br>
+            我🎂是九月初七还是七点生的<br>
+            我十七岁上大学<br>
+            我高考差7分上本科<br>
+            我年度打第7<br>
+            造梦师S1巅峰赛第7名<br>
+            可不可以不要td这个小秤~<br>
+            永远这个词是未知的，但是在爱你的日子里我会百分百爱你<br>
+            我们未完待续.......<br>
+            更多直播有趣的瞬间等着你发现٩(๑＞◡＜๑)۶
+            <div class="link-item">
+                <a href="https://v.douyin.com/xCg-S1Jg3-I/" target="_blank">😃#dl天秤</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 官方链接板块 -->
+    <div class="section link-section">
+        <div class="section-title">
+            <h1>官方渠道</h1>
+        </div>
+        <div class="link-list">
+            <div class="link-item">
+                <a href="https://space.bilibili.com/3493138695981641" target="_blank">📹 天秤官方录屏组</a>
+            </div>
+            <div class="link-item">
+                <a href="https://m.weibo.cn/p/100808db5708974889ae9a856cc690a6d2534b" target="_blank">📱 天秤微博超话</a>
+            </div>
+            <div class="link-item">
+                <a href="http://music.163.com/radio?id=996401334&userid=1831250946" target="_blank">🎵 播客：DL.天秤的音乐世界</a>
+            </div>
+            <div class="link-item">
+                <a href="https://v.douyin.com/MfhvWyXlQ1c/" target="_blank">🎶 DL.天秤抖音</a>
+            </div>
+            <div class="link-item">
+                <a href="https://v.douyin.com/c4fBqEYeXOY/" target="_blank">🎶 Libra抖音</a>
+            </div>
+            <div class="link-item">
+                <a href="http://music.163.com/artist?id=95360085&userid=1831250946" target="_blank">🎶 DL.天秤网易云</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 信息统计板块 -->
+    <div class="section stats-section">
+        <div class="section-title">
+            <h1>核心信息</h1>
+        </div>
+        <table class="stats-table">
+            <tr>
+                <td>天秤</td>
+            </tr>
+        </table>
+        <div class="stats-list">
+            <ol>
+                <li>个人介绍：<br>
+                    四川省虚拟主播，顶流社核心成员<br>
+                    周年2月17<br>
+                    偶尔小性情直接请客下午茶🍰<br>
+                    每周都有晚间故事时间~<br>
+                    已有个人单曲《0217》、《类似情人》<br>
+                    合唱歌曲《新的开场》
+                </li>
+                <li>粉丝群体：<br>
+                    粉丝团907——源于秤宝农历生日<br>
+                    凝聚力超强，陪伴式成长<br>
+                    家姐们美貌与实力并存<br>
+                    在各个领域大放光彩<br>
+                    尤其宠这个秤宝！<br>
+                    不多说了99！！！
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 6. 互动表单板块 -->
+    <div class="section form-section">
+        <h1>907登录中心</h1>
+        <form action="#" method="get">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" name="username" id="username" placeholder="请输入你的昵称">
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" name="password" id="password" placeholder="请输入你的密码">
+            </div>
+            <div class="form-group gender-group">
+                <label>性别</label>
+                <div>
+                    <input type="radio" name="gender" id="man">
+                    <label for="man">男</label>
+                </div>
+                <div>
+                    <input type="radio" name="gender" id="woman">
+                    <label for="woman">女</label>
+                </div>
+            </div>
+            <input type="submit" value="提交" class="submit-btn">
+        </form>
+    </div>
+
+    <!-- 分享功能JS -->
+    <script>
+        // 复制页面链接
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const copyTips = document.getElementById('copyTips');
+
+        copyLinkBtn.addEventListener('click', () => {
+            // 获取当前页面URL
+            const pageUrl = window.location.href;
+            // 复制到剪贴板
+            navigator.clipboard.writeText(pageUrl).then(() => {
+                // 显示复制成功提示
+                copyTips.style.display = 'block';
+                setTimeout(() => {
+                    copyTips.style.display = 'none';
+                }, 2000);
+            }).catch(err => {
+                alert('复制失败，请手动复制链接：' + pageUrl);
+            });
+        });
+
+        // 分享到微信（提示扫码）
+        function shareToWechat() {
+            alert('请将页面链接复制后，打开微信分享给好友/朋友圈～');
+        }
+
+        // 分享到微博
+        function shareToWeibo() {
+            const pageUrl = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('造梦师 - DL.天秤 185极品青叔音，超宠粉！');
+            const weiboUrl = `https://service.weibo.com/share/share.php?url=${pageUrl}&title=${title}`;
+            window.open(weiboUrl, '_blank', 'width=600,height=400');
+        }
+
+        // 分享到QQ
+        function shareToQQ() {
+            const pageUrl = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('造梦师 - DL.天秤 185极品青叔音，超宠粉！');
+            const qqUrl = `https://connect.qq.com/widget/shareqq/index.html?url=${pageUrl}&title=${title}`;
+            window.open(qqUrl, '_blank', 'width=600,height=400');
+        }
+
+        // 修复碎碎念里的错误链接（去掉多余字符）
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatLink = document.querySelector('.chat-content .link-item a');
+            if (chatLink) {
+                chatLink.href = 'https://v.douyin.com/xCg-S1Jg3-I/';
+            }
+        });
+    </script>
+</body>
+</html>
